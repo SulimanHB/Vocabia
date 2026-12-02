@@ -359,6 +359,13 @@ describe('Colección de palabras', () => {
     expect(downloadExport).not.toHaveBeenCalled();
   });
 
+  it('muestra quién ha hecho la aplicación con enlaces al portfolio y al código', async () => {
+    render(<App />);
+    await screen.findByRole('heading', { name: 'book' });
+    expect(screen.getByRole('link', { name: 'Suliman Hassan El Boutaybi' })).toHaveAttribute('href', 'https://portfolio-pi-ten-35.vercel.app');
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Hecho por Suliman Hassan El Boutaybi · GitHub');
+  });
+
   it('exporta todas las parejas aunque la pantalla muestre solo una', async () => {
     words = [
       { ...words[0], id: 1, term: 'dormir', translation: 'sleep', wordType: 'verb', englishVerbForms: { past: 'slept', ing: 'sleeping' } },
