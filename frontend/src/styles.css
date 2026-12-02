@@ -2731,3 +2731,86 @@ dialog::backdrop {
   color: var(--c-4b6851);
   font-size: 13px;
 }
+
+.dictation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 440px;
+  margin: 16px auto 0;
+  text-align: left;
+}
+.dictation-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.dictation-form input {
+  padding: 11px;
+  border: 1px solid var(--c-d8e0d0);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--c-304a38);
+  font-size: 16px;
+}
+
+.irregular-quiz {
+  margin: 12px 0 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.irregular-quiz p {
+  margin-top: 0;
+}
+.irregular-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.irregular-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.irregular-inputs input {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--c-d8e0d0);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--c-304a38);
+  font-size: 16px;
+}
+.irregular-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.irregular-table th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--c-627567);
+}
+.irregular-table th,
+.irregular-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border);
+}
+@media(max-width:480px) {
+  .irregular-table {
+    font-size: 12px;
+  }
+  .irregular-table th,
+  .irregular-table td {
+    padding: 4px 3px;
+  }
+}
+.irregular-table-wrap {
+  overflow-x: auto;
+}

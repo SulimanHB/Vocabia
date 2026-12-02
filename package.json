@@ -17,10 +17,12 @@
     "test": "npm run test -w backend && npm run test -w frontend",
     "lint": "eslint frontend/src backend/src",
     "test:postgres": "npm run build -w backend && node smoke-postgres.mjs",
-    "typecheck": "npm run typecheck --workspaces"
+    "typecheck": "npm run typecheck --workspaces",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.63.0",
     "concurrently": "^9.2.1",
     "eslint": "^9.39.5",
     "eslint-plugin-react-hooks": "^7.1.1",

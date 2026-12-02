@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { grammarGuide } from './grammarGuide';
 import { WordAudioButton } from './WordAudioButton';
+import { IrregularVerbs } from './IrregularVerbs';
 
 // shortcut: solo existe la guía de inglés explicada en español; si hacen falta otras parejas, mover el texto a un Record por idioma.
 export function GrammarGuide() {
@@ -25,6 +26,7 @@ export function GrammarGuide() {
         </li>)}</ul>
         {topic.tip && <p className="grammar-tip">{topic.tip}</p>}
       </details>)}
+      <details className="grammar-topic"><summary>Verbos irregulares (50 más usados)</summary><IrregularVerbs /></details>
     </dialog>
   </>;
 }

@@ -100,3 +100,25 @@ export const grammarGuide: GrammarTopic[] = [
     ],
   },
 ];
+
+// Los 50 verbos irregulares más habituales: [base, pasado, participio, significado].
+// « / » separa formas válidas: «got / gotten» (gotten es la forma americana).
+export const irregularVerbs: [string, string, string, string][] = [
+  ['be', 'was / were', 'been', 'ser, estar'], ['have', 'had', 'had', 'tener'], ['do', 'did', 'done', 'hacer'],
+  ['say', 'said', 'said', 'decir'], ['go', 'went', 'gone', 'ir'], ['get', 'got', 'got / gotten', 'conseguir'],
+  ['make', 'made', 'made', 'hacer, fabricar'], ['know', 'knew', 'known', 'saber, conocer'], ['think', 'thought', 'thought', 'pensar'],
+  ['take', 'took', 'taken', 'tomar, llevar'], ['see', 'saw', 'seen', 'ver'], ['come', 'came', 'come', 'venir'],
+  ['give', 'gave', 'given', 'dar'], ['find', 'found', 'found', 'encontrar'], ['tell', 'told', 'told', 'contar, decir'],
+  ['become', 'became', 'become', 'convertirse'], ['leave', 'left', 'left', 'irse, dejar'], ['feel', 'felt', 'felt', 'sentir'],
+  ['put', 'put', 'put', 'poner'], ['bring', 'brought', 'brought', 'traer'], ['begin', 'began', 'begun', 'empezar'],
+  ['keep', 'kept', 'kept', 'guardar, mantener'], ['hold', 'held', 'held', 'sostener'], ['write', 'wrote', 'written', 'escribir'],
+  ['stand', 'stood', 'stood', 'estar de pie'], ['hear', 'heard', 'heard', 'oír'], ['let', 'let', 'let', 'dejar, permitir'],
+  ['mean', 'meant', 'meant', 'significar'], ['set', 'set', 'set', 'fijar, colocar'], ['meet', 'met', 'met', 'conocer, quedar'],
+  ['run', 'ran', 'run', 'correr'], ['pay', 'paid', 'paid', 'pagar'], ['sit', 'sat', 'sat', 'sentarse'],
+  ['speak', 'spoke', 'spoken', 'hablar'], ['lose', 'lost', 'lost', 'perder'], ['buy', 'bought', 'bought', 'comprar'],
+  ['understand', 'understood', 'understood', 'entender'], ['read', 'read', 'read', 'leer'], ['spend', 'spent', 'spent', 'gastar, pasar (tiempo)'],
+  ['grow', 'grew', 'grown', 'crecer'], ['win', 'won', 'won', 'ganar'], ['teach', 'taught', 'taught', 'enseñar'],
+  ['eat', 'ate', 'eaten', 'comer'], ['drink', 'drank', 'drunk', 'beber'], ['sleep', 'slept', 'slept', 'dormir'],
+  ['drive', 'drove', 'driven', 'conducir'], ['swim', 'swam', 'swum', 'nadar'], ['sing', 'sang', 'sung', 'cantar'],
+  ['forget', 'forgot', 'forgotten', 'olvidar'], ['choose', 'chose', 'chosen', 'elegir'],
+];

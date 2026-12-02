@@ -450,6 +450,14 @@ Se revisó el proyecto con varias auditorías (seguridad, accesibilidad y diseñ
 
 Cada palabra guarda un nivel (0-3) y la fecha de su próximo repaso (migración `008_spaced_review`). «La sabía» sube un nivel y aplaza el repaso 1, 3 o 7 días; «Me costó» vuelve al nivel 0 y a mañana. El cálculo se hace en una sola instrucción SQL al guardar la marca, así que funciona igual en PostgreSQL, en PGlite local y en la demo del navegador. Estudio muestra «Repasar hoy (N)» con las palabras pendientes del día (por fecha de calendario, no por hora exacta) y, si no queda ninguna, cuándo es el próximo repaso. Deshacer una fusión restaura también el progreso de repaso.
 
+### Gramática, dictado y E2E — 2 de diciembre de 2026
+
+- «Di la traducción» permite escuchar la respuesta (normal y despacio) antes de hablar.
+- Guía de gramática inglesa en la cabecera (pareja español → inglés) con ejemplos en audio y test de verbos irregulares.
+- Dictado de frases: suenan los ejemplos guardados y se corrigen sin mayúsculas ni puntuación.
+- Repetición espaciada corregida: una palabra solo sube de nivel si ya tocaba repasarla, así que marcar sus ejemplos en la misma ronda no la adelanta; el repaso cae al inicio del día (en la zona horaria del visitante en la demo).
+- Tests E2E con Playwright sobre la demo estática, también en el CI.
+
 ## API
 
 | Método | Ruta | Resultado |

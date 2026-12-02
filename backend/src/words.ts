@@ -57,9 +57,12 @@ export const wordRoutes = (db: Database): ApiRoute[] => [
     // Leitner: «La sabía» sube un nivel (repaso en 1, 3 y 7 días); «Me costó» vuelve al nivel 0 y a mañana.
     // En SET, review_level es aún el valor anterior: nivel y fecha se calculan desde el mismo punto.
     const result = await db.query<{ id: number; studyMark: 'known' | 'difficult'; reviewLevel: number; dueAt: string }>(
+      // «La sabía» solo sube de nivel si ya tocaba repasarla: repetirla el mismo día (palabra, ejemplos, formas) no la adelanta.
+      // El repaso cae al inicio del día para que coincida con «Repasar hoy», que cuenta por días de calendario.
       `UPDATE words SET study_mark=$1::text,
-        review_level=CASE WHEN $1::text='known' THEN LEAST(review_level + 1, 3) ELSE 0 END,
-        due_at=NOW() + (CASE WHEN $1::text='known' THEN (ARRAY[1,3,7])[LEAST(review_level + 1, 3)] ELSE 1 END) * INTERVAL '1 day'
+        review_level=CASE WHEN $1::text<>'known' THEN 0 WHEN due_at > NOW() THEN review_level ELSE LEAST(review_level + 1, 3) END,
+        due_at=CASE WHEN $1::text='known' AND due_at > NOW() THEN due_at
+          ELSE date_trunc('day', NOW()) + (CASE WHEN $1::text='known' THEN (ARRAY[1,3,7])[LEAST(review_level + 1, 3)] ELSE 1 END) * INTERVAL '1 day' END
       WHERE id=$2 RETURNING id,study_mark AS "studyMark",review_level AS "reviewLevel",due_at AS "dueAt"`,
       [parsed.data.mark, Number(req.params.id)]);
     if (!result.rows.length) return reply(404, { error: 'Esta palabra ya no existe.' });
