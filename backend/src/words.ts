@@ -54,12 +54,14 @@ export const wordRoutes = (db: Database): ApiRoute[] => [
     if (!validId(req.params.id)) return invalidId;
     const parsed = z.object({ mark: z.enum(['known', 'difficult']) }).strict().safeParse(req.body);
     if (!parsed.success) return reply(400, { error: 'La marca de estudio no es válida.' });
-    // Leitner: «La sabía» sube un nivel (repaso en 1, 3 y 7 días); «Me costó» vuelve al nivel 0 y a mañana.
-    // En SET, review_level es aún el valor anterior: nivel y fecha se calculan desde el mismo punto.
+    // Leitner: «La sabía» sube un nivel (repaso en 1, 3 y 7 días) solo si ya tocaba repasarla, así que marcar
+    // la misma palabra varias veces el mismo día (ejemplos, formas) no la adelanta; «Me costó» vuelve al nivel 0 y a mañana.
+    // El repaso cae al inicio del día, como cuenta «Repasar hoy». En SET, review_level y due_at aún son los valores anteriores.
     const result = await db.query<{ id: number; studyMark: 'known' | 'difficult'; reviewLevel: number; dueAt: string }>(
       `UPDATE words SET study_mark=$1::text,
-        review_level=CASE WHEN $1::text='known' THEN LEAST(review_level + 1, 3) ELSE 0 END,
-        due_at=NOW() + (CASE WHEN $1::text='known' THEN (ARRAY[1,3,7])[LEAST(review_level + 1, 3)] ELSE 1 END) * INTERVAL '1 day'
+        review_level=CASE WHEN $1::text<>'known' THEN 0 WHEN due_at > NOW() THEN review_level ELSE LEAST(review_level + 1, 3) END,
+        due_at=CASE WHEN $1::text='known' AND due_at > NOW() THEN due_at
+          ELSE date_trunc('day', NOW()) + (CASE WHEN $1::text='known' THEN (ARRAY[1,3,7])[LEAST(review_level + 1, 3)] ELSE 1 END) * INTERVAL '1 day' END
       WHERE id=$2 RETURNING id,study_mark AS "studyMark",review_level AS "reviewLevel",due_at AS "dueAt"`,
       [parsed.data.mark, Number(req.params.id)]);
     if (!result.rows.length) return reply(404, { error: 'Esta palabra ya no existe.' });

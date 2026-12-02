@@ -515,7 +515,7 @@ describe('Colección de palabras', () => {
     words = [{ ...words[0], term: 'dormir', translation: 'sleep', wordType: 'verb', englishVerbForms: { past: 'slept', pastParticiple: '', ing: 'sleeping' } }];
     render(<App />);
     expect(await screen.findByText('sleeping')).toHaveAttribute('lang', 'en');
-    expect(screen.getByText('Pasado simple')).toBeVisible();
+    expect(screen.getByText('Pasado simple', { selector: 'dt' })).toBeVisible();
     expect(screen.queryByText('Participio pasado')).not.toBeInTheDocument();
   });
 

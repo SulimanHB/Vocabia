@@ -106,3 +106,14 @@ it('admite el nombre webkitSpeechRecognition usado por algunos navegadores', asy
   expect(FakeRecognition.current.start).toHaveBeenCalledOnce();
   expect(FakeRecognition.current.lang).toBe('en-US');
 });
+
+it('deja escuchar la respuesta antes de hablar', async () => {
+  const speak = vi.fn();
+  vi.stubGlobal('speechSynthesis', { speak, cancel: vi.fn() });
+  vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; rate = 1; constructor(public text: string) {} });
+  const user = userEvent.setup();
+  render(<SpeakingExercise words={[word]} language="es" studyLanguage="en" />);
+  expect(screen.getByText('¿No sabes cómo se dice? Escúchalo primero:')).toBeVisible();
+  await user.click(screen.getByRole('button', { name: 'Escuchar: sleep' }));
+  expect(speak).toHaveBeenCalledWith(expect.objectContaining({ text: 'sleep', lang: 'en-US' }));
+});

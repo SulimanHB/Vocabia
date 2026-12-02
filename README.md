@@ -60,7 +60,8 @@ En la demo, los cambios son temporales. Puedes experimentar sin alterar las tarj
 - Importar y exportar colecciones en JSON. Antes de importar, puedes revisar qué entrará.
 - Detectar tarjetas coincidentes y preparar una fusión de ejemplos, notas y formas verbales con vista previa y opción de deshacer.
 - Repasar cada día solo lo que toca (**repetición espaciada**): «La sabía» aplaza la palabra 1, 3 y luego 7 días; «Me costó» la trae de vuelta mañana.
-- Practicar con ejercicios escritos, de escucha y de pronunciación. Si una traducción tiene varias opciones («averiguar / entender»), vale cualquiera de ellas. Al terminar, el resumen cuenta las palabras que sabías y las que te costaron, y ofrece repasar las difíciles. El progreso de estudio pertenece a la sesión local; no se incluye en las colecciones exportadas.
+- Practicar con ejercicios escritos, de escucha, de pronunciación (con audio de la respuesta antes de hablar) y de dictado de frases. Si una traducción tiene varias opciones («averiguar / entender»), vale cualquiera de ellas. Al terminar, el resumen cuenta las palabras que sabías y las que te costaron, y ofrece repasar las difíciles. El progreso de estudio pertenece a la sesión local; no se incluye en las colecciones exportadas.
+- Consultar una guía de gramática inglesa (tiempos verbales, pronombres, preposiciones…) con ejemplos en audio y un test de los 50 verbos irregulares más usados.
 - Usar la aplicación en tema claro u oscuro, con teclado y con lector de pantalla.
 
 La interfaz está disponible en español, inglés, francés, alemán, italiano, portugués y japonés.
@@ -142,7 +143,7 @@ npm run build
 
 GitHub Actions ejecuta estas mismas comprobaciones (y la compilación de la demo) en cada push; el resultado aparece en la insignia **CI** del principio.
 
-`npm test` ejecuta las pruebas del frontend y del backend. `lint` revisa reglas de código, `typecheck` comprueba los tipos sin generar archivos y `build` verifica que ambas partes compilan. Como comprobación opcional, `npm run test:postgres` usa Docker y un PostgreSQL temporal; no toca los datos de `backend/data/`.
+`npm test` ejecuta las pruebas del frontend y del backend. `lint` revisa reglas de código, `typecheck` comprueba los tipos sin generar archivos y `build` verifica que ambas partes compilan. Como comprobación opcional, `npm run test:postgres` usa Docker y un PostgreSQL temporal; no toca los datos de `backend/data/`. `npm run test:e2e` abre la demo en Chromium con Playwright y recorre los flujos principales (la primera vez: `npx playwright install chromium`).
 
 ## Estado y límites
 

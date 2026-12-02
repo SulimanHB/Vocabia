@@ -7,11 +7,12 @@ import { StudyCollectionFilter } from './StudyCollectionFilter';
 import { StudyMode, studyModeText } from './StudyMode';
 import { ListeningExercise, listeningStartText } from './ListeningExercise';
 import { SpeakingExercise, speakingText } from './SpeakingExercise';
+import { DictationExercise, dictationText } from './DictationExercise';
 import { StudyHistory } from './StudyHistory';
 import { appNavigationText } from './appNavigationText';
 import { studyMarkText } from './studyMarkText';
 
-type Practice = 'due' | 'regular' | 'difficult' | 'listening' | 'speaking' | null;
+type Practice = 'due' | 'regular' | 'difficult' | 'listening' | 'dictation' | 'speaking' | null;
 
 interface Props {
   referenceLanguage: WordInput['sourceLanguage'];
@@ -75,6 +76,10 @@ export function StudyPage({ referenceLanguage, studyLanguage, selectedCollection
                 <p id={`${hintId}-listening`}>{nav.listeningHint}</p>
               </li>
               <li>
+                <button type="button" className="secondary" aria-describedby={`${hintId}-dictation`} onClick={() => setPractice('dictation')}>{dictationText[referenceLanguage].start}</button>
+                <p id={`${hintId}-dictation`}>{dictationText[referenceLanguage].hint}</p>
+              </li>
+              <li>
                 <button type="button" className="secondary" aria-describedby={`${hintId}-speaking`} onClick={() => setPractice('speaking')}>{speakingText[referenceLanguage].start}</button>
                 <p id={`${hintId}-speaking`}>{speakingText[referenceLanguage].help}</p>
               </li>
@@ -82,6 +87,7 @@ export function StudyPage({ referenceLanguage, studyLanguage, selectedCollection
           </> : <button type="button" className="secondary" onClick={() => setPractice(null)}>{regular.back}</button>}
         </div>
         {practice === 'listening' && <ListeningExercise words={words} language={referenceLanguage} studyLanguage={studyLanguage} />}
+        {practice === 'dictation' && <DictationExercise words={words} language={referenceLanguage} studyLanguage={studyLanguage} />}
         {practice === 'speaking' && <SpeakingExercise words={words} language={referenceLanguage} studyLanguage={studyLanguage} />}
         {(practice === 'due' || practice === 'regular' || practice === 'difficult') && <StudyMode key={practice}
           words={practice === 'due' ? dueWords : practice === 'difficult' ? difficultWords : words}

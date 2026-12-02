@@ -12,6 +12,9 @@ let api: ReturnType<typeof start> | null = null;
 
 async function start() {
   const db = new PGlite();
+  // El repaso cae a la medianoche del visitante, no a la de UTC.
+  try { await db.query("SELECT set_config('TimeZone', $1, false)", [Intl.DateTimeFormat().resolvedOptions().timeZone]); }
+  catch { /* zona desconocida para PGlite: se queda en UTC */ }
   await applySchema(db, name => migrations[`../../database/${name}.sql`], false);
   await seedDemo(db);
   // Límites menores que en local: PGlite comparte hilo con la interfaz.
