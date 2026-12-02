@@ -1,16 +1,23 @@
 // Guía de gramática inglesa explicada en español: cada ejemplo y cada fila de vocabulario es [inglés, español].
+export interface GrammarUse {
+  when: string;
+  explanation?: string;
+  examples: [string, string][];
+}
+
 export interface GrammarTopic {
   title: string;
-  when: string;
-  words?: [string, string][];
+  intro: string;
   form?: string;
-  examples: [string, string][];
+  words?: [string, string][];
+  uses: GrammarUse[];
   tip?: string;
 }
 
 export const grammarGuide: GrammarTopic[] = [
   {
     title: 'Pronombres personales y posesivos',
+    intro: 'En inglés cada pronombre cambia según su función. Cada fila de la tabla va en este orden: sujeto · objeto · posesivo con nombre · posesivo sin nombre.',
     words: [
       ['I · me · my · mine', 'yo · me (a mí) · mi · mío'],
       ['you · you · your · yours', 'tú, usted · te (a ti) · tu · tuyo'],
@@ -21,46 +28,63 @@ export const grammarGuide: GrammarTopic[] = [
       ['you · you · your · yours (plural)', 'vosotros, ustedes · os, les · vuestro, su · vuestro, suyo'],
       ['they · them · their · theirs', 'ellos, ellas · los, las, les · su · suyo'],
     ],
-    when: 'Cada fila va en este orden: sujeto (quién hace la acción), objeto (a quién), posesivo delante de un nombre (my book) y posesivo sin nombre (the book is mine).',
-    examples: [
-      ['She calls me every day.', 'Ella me llama todos los días.'],
-      ['This is our house.', 'Esta es nuestra casa.'],
-      ['The book is mine.', 'El libro es mío.'],
+    uses: [
+      { when: 'Sujeto: quién hace la acción', explanation: 'Va delante del verbo y en inglés no se puede omitir, aunque en español sí.',
+        examples: [['I live in Madrid.', 'Vivo en Madrid.'], ['It is raining.', 'Está lloviendo.']] },
+      { when: 'Objeto: a quién o a qué afecta', explanation: 'Va detrás del verbo o de una preposición (with me, for her).',
+        examples: [['She calls me every day.', 'Ella me llama todos los días.'], ['This gift is for him.', 'Este regalo es para él.']] },
+      { when: 'Posesivo con nombre', explanation: 'My, your, his, her, its, our y their siempre acompañan a un nombre.',
+        examples: [['This is our house.', 'Esta es nuestra casa.'], ['The dog wags its tail.', 'El perro mueve la cola.']] },
+      { when: 'Posesivo sin nombre', explanation: 'Mine, yours, hers, ours y theirs sustituyen al nombre para no repetirlo.',
+        examples: [['The book is mine.', 'El libro es mío.'], ['Is this pen yours?', '¿Este bolígrafo es tuyo?']] },
     ],
-    tip: 'En inglés el sujeto casi nunca se omite: «Llueve» es «It is raining».',
+    tip: 'His y her dependen de quién posee, no de la cosa: «her brother» es «su hermano» (de ella).',
   },
   {
     title: 'This, that, these, those',
+    intro: 'Señalan algo según lo cerca que está y según sea singular o plural.',
     words: [
       ['this', 'este, esta, esto'],
       ['these', 'estos, estas'],
       ['that', 'ese, esa, eso · aquel, aquella, aquello'],
       ['those', 'esos, esas · aquellos, aquellas'],
     ],
-    when: 'This (singular) y these (plural) para lo que está cerca. That (singular) y those (plural) para lo que está lejos o es del pasado.',
-    examples: [
-      ['This coffee is hot.', 'Este café está caliente.'],
-      ['Those mountains are beautiful.', 'Esas montañas son preciosas.'],
-      ['That was a great day.', 'Ese fue un gran día.'],
+    uses: [
+      { when: 'Cerca: this y these', explanation: 'Para lo que tienes al lado o lo que estás viviendo ahora.',
+        examples: [['This coffee is hot.', 'Este café está caliente.'], ['These shoes are new.', 'Estos zapatos son nuevos.']] },
+      { when: 'Lejos: that y those', explanation: 'Para lo que está lejos, a poca distancia (ese) o a mucha (aquel).',
+        examples: [['Those mountains are beautiful.', 'Esas montañas son preciosas.'], ['Can you see that house?', '¿Ves aquella casa?']] },
+      { when: 'En el tiempo', explanation: 'This para el presente; that para algo pasado o ya terminado.',
+        examples: [['This week is very busy.', 'Esta semana hay mucho trabajo.'], ['That was a great day.', 'Ese fue un gran día.']] },
+      { when: 'Para presentar', explanation: 'This is… sirve para presentarte por teléfono o presentar a alguien.',
+        examples: [['Hi, this is Ana.', 'Hola, soy Ana.'], ['This is my friend Leo.', 'Este es mi amigo Leo.']] },
     ],
+    tip: 'That también significa «que» al unir frases: «I think that he is right» (creo que tiene razón).',
   },
   {
     title: 'There is / there are',
+    intro: 'Equivale a «hay»: sirve para decir que algo existe o está en un lugar.',
     words: [
       ['there is', 'hay (singular)'],
       ['there are', 'hay (plural)'],
       ['there was · there were', 'había, hubo'],
       ['is there…? · are there…?', '¿hay…?'],
     ],
-    when: 'Para decir que algo existe o hay algo en un lugar. There is con singular, there are con plural.',
-    examples: [
-      ['There is a bank near here.', 'Hay un banco cerca de aquí.'],
-      ['There are two chairs in the room.', 'Hay dos sillas en la habitación.'],
-      ['Is there any milk?', '¿Hay leche?'],
+    uses: [
+      { when: 'Singular o incontable: there is',
+        examples: [['There is a bank near here.', 'Hay un banco cerca de aquí.'], ['There is some milk in the fridge.', 'Hay leche en la nevera.']] },
+      { when: 'Plural: there are',
+        examples: [['There are two chairs in the room.', 'Hay dos sillas en la habitación.']] },
+      { when: 'Preguntas y negativas', explanation: 'Para preguntar se invierte el orden (Is there…?); para negar se añade not, a menudo con any.',
+        examples: [['Is there any milk?', '¿Hay leche?'], ['There are not any tickets left.', 'No quedan entradas.']] },
+      { when: 'En pasado: there was y there were',
+        examples: [['There was a problem with the train.', 'Hubo un problema con el tren.'], ['There were many people at the party.', 'Había mucha gente en la fiesta.']] },
     ],
+    tip: 'No uses «it has» para decir «hay»: «There is a park», no «It has a park».',
   },
   {
     title: 'Preposiciones de lugar',
+    intro: 'Dicen dónde está algo. In, on y at se traducen todas como «en», así que fíjate en el tipo de lugar.',
     words: [
       ['in', 'en, dentro de'],
       ['on', 'en, sobre, encima de'],
@@ -73,15 +97,22 @@ export const grammarGuide: GrammarTopic[] = [
       ['near', 'cerca de'],
       ['opposite', 'enfrente de'],
     ],
-    when: 'In para espacios cerrados o ciudades y países (in the box, in Madrid); on para superficies (on the table); at para un punto concreto (at the door, at home).',
-    examples: [
-      ['The keys are on the table.', 'Las llaves están en la mesa.'],
-      ['I am at the station.', 'Estoy en la estación.'],
-      ['The cat is under the bed.', 'El gato está debajo de la cama.'],
+    uses: [
+      { when: 'In: dentro de un espacio', explanation: 'Espacios cerrados o con límites, y también ciudades y países.',
+        examples: [['The keys are in my bag.', 'Las llaves están en mi bolso.'], ['She lives in Madrid.', 'Ella vive en Madrid.']] },
+      { when: 'On: sobre una superficie', explanation: 'Encima de algo y tocándolo; también pisos y plantas.',
+        examples: [['The book is on the table.', 'El libro está en la mesa.'], ['Our flat is on the second floor.', 'Nuestro piso está en la segunda planta.']] },
+      { when: 'At: un punto concreto', explanation: 'Un sitio visto como punto o lugar de actividad: casa, trabajo, la estación.',
+        examples: [['I am at the station.', 'Estoy en la estación.'], ['She is at work.', 'Ella está en el trabajo.']] },
+      { when: 'Posición respecto a otra cosa', explanation: 'Under, next to, between, in front of, behind, near y opposite.',
+        examples: [['The cat is under the bed.', 'El gato está debajo de la cama.'], ['The pharmacy is opposite the bank.', 'La farmacia está enfrente del banco.']] },
     ],
+    tip: 'Se dice «at home» y «at work», sin artículo.',
   },
   {
     title: 'Presente simple',
+    intro: 'El tiempo de lo habitual y de lo que siempre es cierto.',
+    form: 'Sujeto + verbo. Con he, she e it se añade -s (works, goes). Negativa: do not / does not + verbo. Pregunta: Do / Does + sujeto + verbo.',
     words: [
       ['always', 'siempre'],
       ['usually', 'normalmente'],
@@ -90,51 +121,64 @@ export const grammarGuide: GrammarTopic[] = [
       ['never', 'nunca'],
       ['every day', 'todos los días'],
     ],
-    when: 'Hábitos, rutinas y verdades generales.',
-    form: 'Sujeto + verbo (con he/she/it se añade -s). Negativa: do not / does not + verbo. Pregunta: Do / Does + sujeto + verbo.',
-    examples: [
-      ['I work from home.', 'Trabajo desde casa.'],
-      ['She drinks tea in the morning.', 'Ella bebe té por la mañana.'],
-      ['Does he speak English?', '¿Habla él inglés?'],
+    uses: [
+      { when: 'Hábitos y rutinas', explanation: 'Lo que haces con regularidad, a menudo con palabras de frecuencia.',
+        examples: [['I work from home.', 'Trabajo desde casa.'], ['She drinks tea every morning.', 'Ella bebe té todas las mañanas.']] },
+      { when: 'Verdades generales', explanation: 'Hechos que siempre son ciertos.',
+        examples: [['Water boils at 100 degrees.', 'El agua hierve a 100 grados.']] },
+      { when: 'Horarios fijos', explanation: 'Trenes, clases o eventos con hora fija, aunque sean en el futuro.',
+        examples: [['The train leaves at eight.', 'El tren sale a las ocho.']] },
+      { when: 'Preguntas y negativas', explanation: 'Con do o does. Con does el verbo pierde la -s, porque does ya la lleva.',
+        examples: [['Does he speak English?', '¿Habla él inglés?'], ['I do not like coffee.', 'No me gusta el café.']] },
     ],
     tip: 'Con he, she e it el verbo lleva -s: «She works», no «She work».',
   },
   {
     title: 'Presente continuo',
+    intro: 'El tiempo de lo que está pasando ahora.',
+    form: 'am / is / are + verbo con -ing.',
     words: [
       ['now', 'ahora'],
       ['right now', 'ahora mismo'],
       ['at the moment', 'en este momento'],
       ['today', 'hoy'],
     ],
-    when: 'Lo que pasa ahora mismo o planes ya decididos para un futuro cercano.',
-    form: 'am / is / are + verbo con -ing.',
-    examples: [
-      ['I am reading a book.', 'Estoy leyendo un libro.'],
-      ['They are playing outside.', 'Están jugando fuera.'],
-      ['We are meeting tomorrow.', 'Nos vemos mañana.'],
+    uses: [
+      { when: 'Lo que pasa en este momento',
+        examples: [['I am reading a book.', 'Estoy leyendo un libro.'], ['They are playing outside.', 'Están jugando fuera.']] },
+      { when: 'Situaciones temporales', explanation: 'Algo que ocurre estos días, pero no siempre.',
+        examples: [['I am living with my parents this month.', 'Este mes vivo con mis padres.']] },
+      { when: 'Planes ya decididos', explanation: 'Un futuro cercano organizado, normalmente con día u hora.',
+        examples: [['We are meeting tomorrow.', 'Nos vemos mañana.'], ['She is flying to Rome on Friday.', 'Ella vuela a Roma el viernes.']] },
     ],
-    tip: 'Verbos de estado como know, like o want casi nunca van en continuo: «I know», no «I am knowing».',
+    tip: 'Los verbos de estado como know, like o want casi nunca van en continuo: «I know», no «I am knowing».',
   },
   {
     title: 'Pasado simple',
+    intro: 'El tiempo de lo que pasó y terminó en un momento concreto del pasado.',
+    form: 'Verbos regulares: añaden -ed (worked, played). Irregulares: tienen forma propia (go → went, see → saw). Negativa y pregunta con did / did not + verbo en forma base.',
     words: [
       ['yesterday', 'ayer'],
       ['last week', 'la semana pasada'],
       ['two days ago', 'hace dos días'],
       ['in 2020', 'en 2020'],
     ],
-    when: 'Acciones terminadas en un momento concreto del pasado.',
-    form: 'Verbos regulares: añaden -ed (worked, played). Irregulares: tienen forma propia (go → went, see → saw, buy → bought). Negativa y pregunta con did / did not + verbo en forma base.',
-    examples: [
-      ['I visited London last year.', 'Visité Londres el año pasado.'],
-      ['She went to the cinema yesterday.', 'Ella fue al cine ayer.'],
-      ['Did you see the match?', '¿Viste el partido?'],
+    uses: [
+      { when: 'Acciones terminadas con fecha', explanation: 'Sabemos o decimos cuándo pasó.',
+        examples: [['I visited London last year.', 'Visité Londres el año pasado.'], ['She went to the cinema yesterday.', 'Ella fue al cine ayer.']] },
+      { when: 'Una serie de acciones', explanation: 'Para contar una historia paso a paso.',
+        examples: [['I got up, had a shower and left.', 'Me levanté, me duché y me fui.']] },
+      { when: 'Hábitos del pasado', explanation: 'Lo que hacías antes y ya no haces.',
+        examples: [['When I was a child, I played football every day.', 'De pequeño jugaba al fútbol todos los días.']] },
+      { when: 'Preguntas y negativas', explanation: 'Con did y did not; el verbo vuelve a su forma base.',
+        examples: [['Did you see the match?', '¿Viste el partido?'], ['I did not call her.', 'No la llamé.']] },
     ],
     tip: 'Después de did el verbo va en su forma base: «Did you work?», no «Did you worked?».',
   },
   {
     title: 'Presente perfecto',
+    intro: 'Une el pasado con el presente: lo importante es la experiencia o el resultado, no cuándo pasó.',
+    form: 'have / has + participio (worked, seen, been, done).',
     words: [
       ['ever', 'alguna vez'],
       ['never', 'nunca'],
@@ -144,17 +188,46 @@ export const grammarGuide: GrammarTopic[] = [
       ['for', 'desde hace, durante'],
       ['since', 'desde'],
     ],
-    when: 'Experiencias sin decir cuándo, acciones que empezaron en el pasado y siguen, o acciones recientes que importan ahora.',
-    form: 'have / has + participio (worked, seen, been, done).',
-    examples: [
-      ['I have been to Japan.', 'He estado en Japón.'],
-      ['She has lived here for five years.', 'Ella vive aquí desde hace cinco años.'],
-      ['I have just finished my homework.', 'Acabo de terminar los deberes.'],
+    uses: [
+      { when: 'Experiencias en la vida', explanation: 'Sin decir cuándo, a menudo con ever y never.',
+        examples: [['I have been to Japan.', 'He estado en Japón.'], ['Have you ever eaten sushi?', '¿Has comido sushi alguna vez?']] },
+      { when: 'Algo que empezó antes y sigue', explanation: 'Con for (cuánto tiempo) y since (desde cuándo). En español suele ir en presente.',
+        examples: [['She has lived here for five years.', 'Ella vive aquí desde hace cinco años.'], ['I have known him since 2019.', 'Lo conozco desde 2019.']] },
+      { when: 'Algo reciente que importa ahora', explanation: 'Con just, already y yet.',
+        examples: [['I have just finished my homework.', 'Acabo de terminar los deberes.'], ['Have you finished yet?', '¿Ya has terminado?']] },
+      { when: 'Un resultado que se nota ahora',
+        examples: [['I have lost my keys.', 'He perdido las llaves.']] },
     ],
     tip: 'Si dices cuándo pasó (yesterday, last year), usa el pasado simple: «I saw it yesterday», no «I have seen it yesterday».',
   },
   {
+    title: 'Pasado perfecto',
+    intro: 'El «pasado del pasado»: algo que ya había ocurrido antes de otro momento del pasado.',
+    form: 'had + participio, igual para todas las personas (I had worked, she had gone). Negativa: had not (hadn’t).',
+    words: [
+      ['had + participio', 'había + participio (había trabajado)'],
+      ['before', 'antes de, antes de que'],
+      ['after', 'después de, después de que'],
+      ['already', 'ya'],
+      ['by the time', 'para cuando'],
+      ['never … before', 'nunca antes'],
+    ],
+    uses: [
+      { when: 'Lo que pasó antes de otra acción pasada', explanation: 'Ordena dos hechos del pasado: el más antiguo va en pasado perfecto.',
+        examples: [['When I arrived, the train had left.', 'Cuando llegué, el tren ya se había ido.'], ['She had finished dinner before I called.', 'Ella había terminado de cenar antes de que yo llamara.']] },
+      { when: 'Explicar la causa de algo pasado',
+        examples: [['I was tired because I had worked all day.', 'Estaba cansado porque había trabajado todo el día.']] },
+      { when: 'Experiencias hasta un momento del pasado', explanation: 'Como el presente perfecto, pero mirando desde el pasado.',
+        examples: [['I had never seen the sea before that trip.', 'Nunca había visto el mar antes de ese viaje.']] },
+      { when: 'Contar lo que alguien dijo', explanation: 'En estilo indirecto, el pasado simple y el presente perfecto pasan a pasado perfecto.',
+        examples: [['He said he had lost his phone.', 'Dijo que había perdido el móvil.']] },
+    ],
+    tip: 'Si cuentas los hechos en orden, basta con el pasado simple: «I finished and left». El pasado perfecto deja claro qué pasó antes cuando cambias el orden.',
+  },
+  {
     title: 'Futuro: will y going to',
+    intro: 'Las dos formas más habituales de hablar del futuro, y no siempre son intercambiables.',
+    form: 'will + verbo. am / is / are going to + verbo.',
     words: [
       ['will', 'futuro: -é, -ás, -á (trabajaré)'],
       ['going to', 'ir a (voy a trabajar)'],
@@ -162,15 +235,47 @@ export const grammarGuide: GrammarTopic[] = [
       ['next week', 'la semana que viene'],
       ['soon', 'pronto'],
     ],
-    when: 'Will: decisiones del momento, promesas y predicciones. Going to: planes ya decididos y predicciones con pruebas.',
-    form: 'will + verbo. am / is / are going to + verbo.',
-    examples: [
-      ['I will help you.', 'Te ayudaré.'],
-      ['We are going to travel in summer.', 'Vamos a viajar en verano.'],
-      ['Look at those clouds. It is going to rain.', 'Mira esas nubes. Va a llover.'],
+    uses: [
+      { when: 'Decisiones en el momento: will', explanation: 'Decides mientras hablas.',
+        examples: [['It is cold. I will close the window.', 'Hace frío. Cierro la ventana.'], ['I will help you.', 'Te ayudaré.']] },
+      { when: 'Promesas y ofrecimientos: will',
+        examples: [['I will call you tonight.', 'Te llamaré esta noche.']] },
+      { when: 'Predicciones y opiniones: will', explanation: 'Lo que crees que pasará, a menudo con think o probably.',
+        examples: [['I think it will rain tomorrow.', 'Creo que mañana lloverá.']] },
+      { when: 'Planes ya decididos: going to', explanation: 'Lo decidiste antes de hablar.',
+        examples: [['We are going to travel in summer.', 'Vamos a viajar en verano.']] },
+      { when: 'Predicciones con pruebas: going to', explanation: 'Ves algo ahora que indica lo que va a pasar.',
+        examples: [['Look at those clouds. It is going to rain.', 'Mira esas nubes. Va a llover.']] },
     ],
+    tip: 'Para citas con hora y lugar también se usa el presente continuo: «I am seeing the doctor at five».',
+  },
+  {
+    title: 'Would: condicional y cortesía',
+    intro: 'Would equivale a la terminación -ría del español (iría, comería). Es igual para todas las personas y va con el verbo en forma base.',
+    form: 'would + verbo (I would go). Negativa: would not (wouldn’t). Contracción: I’d, you’d, she’d.',
+    words: [
+      ['would', '-ría (iría, comería)'],
+      ['would not · wouldn’t', 'no + -ría (no iría)'],
+      ['would like', 'me gustaría, querría'],
+      ['would rather', 'preferiría'],
+      ['would you…?', '¿podrías…?, ¿te importaría…?'],
+    ],
+    uses: [
+      { when: 'Situaciones imaginarias', explanation: 'Lo que pasaría si algo fuera distinto. Con if, la otra parte va en pasado simple.',
+        examples: [['If I had more time, I would learn Japanese.', 'Si tuviera más tiempo, aprendería japonés.'], ['I would buy a house by the sea.', 'Me compraría una casa junto al mar.']] },
+      { when: 'Pedir algo con cortesía',
+        examples: [['Would you open the window, please?', '¿Podrías abrir la ventana, por favor?'], ['I would like a coffee, please.', 'Querría un café, por favor.']] },
+      { when: 'Deseos y preferencias',
+        examples: [['Would you like to come?', '¿Te gustaría venir?'], ['I would rather stay at home.', 'Preferiría quedarme en casa.']] },
+      { when: 'Hábitos del pasado', explanation: 'Acciones que se repetían antes, como «solía»; no sirve para estados.',
+        examples: [['When we were children, we would go to the beach every summer.', 'De pequeños, íbamos a la playa todos los veranos.']] },
+      { when: 'El futuro visto desde el pasado', explanation: 'Al contar lo que alguien dijo, will pasa a would.',
+        examples: [['She said she would call me.', 'Dijo que me llamaría.']] },
+    ],
+    tip: 'Detrás de if no va would: «If I had money», no «If I would have money».',
   },
 ];
+
 
 // Los 50 verbos irregulares más habituales: [base, pasado, participio, significado].
 // « / » separa formas válidas: «got / gotten» (gotten es la forma americana).

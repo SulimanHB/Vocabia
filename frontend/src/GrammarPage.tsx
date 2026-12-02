@@ -61,7 +61,7 @@ export function GrammarPage() {
         <p className="grammar-chapter-number">Capítulo {chapter + 1} de {chapters.length}</p>
         <h2 id="grammar-chapter-title" ref={heading} tabIndex={-1}>{topic?.title ?? 'Verbos irregulares'}</h2>
         {topic ? <>
-          <p className="grammar-when">{topic.when}</p>
+          <p className="grammar-when">{topic.intro}</p>
           {topic.form && <p className="grammar-form"><strong>Cómo se forma:</strong> {topic.form}</p>}
           {topic.words && <table className="grammar-words">
             <thead><tr><th scope="col"><span className="sr-only">Escuchar</span></th><th scope="col">Inglés</th><th scope="col">Español</th></tr></thead>
@@ -70,11 +70,15 @@ export function GrammarPage() {
               <td lang="en"><strong>{english}</strong></td><td>{spanish}</td>
             </tr>)}</tbody>
           </table>}
-          <h3>Ejemplos</h3>
-          <ul className="grammar-examples">{topic.examples.map(([english, spanish]) => <li key={english}>
-            <WordAudioButton text={english} language="en" interfaceLanguage="es" compact />
-            <span><strong lang="en">{english}</strong><br />{spanish}</span>
-          </li>)}</ul>
+          <h3>Cuándo se usa</h3>
+          <ol className="grammar-uses">{topic.uses.map(use => <li key={use.when}>
+            <h4>{use.when}</h4>
+            {use.explanation && <p>{use.explanation}</p>}
+            <ul className="grammar-examples">{use.examples.map(([english, spanish]) => <li key={english}>
+              <WordAudioButton text={english} language="en" interfaceLanguage="es" compact />
+              <span><strong lang="en">{english}</strong><br />{spanish}</span>
+            </li>)}</ul>
+          </li>)}</ol>
           {topic.tip && <p className="grammar-tip"><strong>Ojo:</strong> {topic.tip}</p>}
         </> : <IrregularVerbs />}
         <div className="grammar-page-turn">

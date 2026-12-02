@@ -19,6 +19,10 @@ it('pasa de capítulo, recuerda el capítulo en la dirección y muestra la tabla
   expect(screen.getByText('I have been to Japan.')).toBeVisible();
   expect(screen.getByRole('button', { name: 'Escuchar: I have been to Japan.' })).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /Presente perfecto/ })).toHaveAttribute('aria-current', 'page');
+  await user.click(screen.getByRole('button', { name: /Would/ }));
+  expect(screen.getByRole('heading', { level: 4, name: 'Situaciones imaginarias' })).toBeVisible();
+  expect(screen.getByText('Si tuviera más tiempo, aprendería japonés.')).toBeVisible();
+  expect(screen.getByRole('button', { name: /Pasado perfecto/ })).toBeInTheDocument();
 });
 
 it('abre el capítulo que indica la dirección', () => {

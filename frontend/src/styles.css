@@ -2989,3 +2989,35 @@ dialog::backdrop {
     font-size: 13px;
   }
 }
+
+.grammar-uses {
+  list-style: none;
+  counter-reset: grammar-use;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.grammar-uses>li {
+  counter-increment: grammar-use;
+  padding: 14px 16px;
+  border: 1px solid var(--divider);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.grammar-uses h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.grammar-uses h4::before {
+  content: counter(grammar-use) ". ";
+  color: var(--brand-dot);
+}
+.grammar-uses p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.grammar-uses .grammar-examples {
+  margin: 10px 0 0;
+}
