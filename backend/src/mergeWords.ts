@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Database, Queryable } from './db.js';
 import { reply, type ApiRoute } from './http.js';
-import { pairSchema, validId, wordSchema } from './validation.js';
+import { pairSchema, validId, wordSchema, normalized } from './validation.js';
 
 const requestSchema = z.object({
   keepId: z.number().int().positive().max(2147483647),
@@ -41,7 +41,6 @@ async function sameSnapshot(tx: Queryable, first: Snapshot, second: Snapshot) {
   return result.rows[0].same;
 }
 
-const normalized = (value: string) => value.trim().normalize('NFC').toLowerCase();
 
 class MergeFailure extends Error {
   constructor(readonly status: number, message: string) { super(message); }

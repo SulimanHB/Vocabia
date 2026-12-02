@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+// Compara textos del usuario sin espacios sobrantes, mayúsculas ni diferencias de codificación Unicode.
+export const normalized = (value: string) => value.trim().normalize('NFC').toLowerCase();
+
 export const languages = ['es', 'en', 'fr', 'de', 'it', 'pt', 'ja'] as const;
 export const wordTypes = ['noun', 'verb', 'adjective', 'adverb', 'expression', 'other'] as const;
 

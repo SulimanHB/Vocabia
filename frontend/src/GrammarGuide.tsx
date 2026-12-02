@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { grammarGuide } from './grammarGuide';
+import { grammarGuide } from './grammarTopics';
 import { WordAudioButton } from './WordAudioButton';
 import { IrregularVerbs } from './IrregularVerbs';
 

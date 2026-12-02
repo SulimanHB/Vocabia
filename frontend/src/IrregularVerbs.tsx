@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { irregularVerbs } from './grammarGuide';
+import { irregularVerbs } from './grammarTopics';
 import { shuffle } from './shuffle';
 import { matchesStudyAnswer } from './studyAnswers';
 import { WordAudioButton } from './WordAudioButton';

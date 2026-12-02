@@ -15,7 +15,7 @@
     "build:demo": "npm run build:demo -w frontend",
     "start:demo": "npm run preview:demo -w frontend",
     "test": "npm run test -w backend && npm run test -w frontend",
-    "lint": "eslint frontend/src backend/src",
+    "lint": "eslint frontend/src backend/src e2e playwright.config.ts",
     "test:postgres": "npm run build -w backend && node smoke-postgres.mjs",
     "typecheck": "npm run typecheck --workspaces",
     "test:e2e": "playwright test"

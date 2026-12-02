@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import type { Database } from './db.js';
 import { reply, type ApiRoute } from './http.js';
-import { collectionSchema, wordSchema, type WordInput } from './validation.js';
+import { collectionSchema, wordSchema, type WordInput, normalized } from './validation.js';
 
 const referencesSchema = z.array(z.string().trim().min(1).max(80)).max(500);
 const requestSchema = z.object({
@@ -17,7 +17,6 @@ const requestSchema = z.object({
 
 type CollectionInput = z.infer<typeof collectionSchema>;
 type ImportedWord = { input: WordInput; collections: string[] };
-const normalized = (value: string) => value.trim().normalize('NFC').toLowerCase();
 const collectionKey = (source: string, target: string, name: string) => JSON.stringify([source, target, normalized(name)]);
 const wordKey = (source: string, target: string, term: string, translation: string) => JSON.stringify([source, target, normalized(term), normalized(translation)]);
 

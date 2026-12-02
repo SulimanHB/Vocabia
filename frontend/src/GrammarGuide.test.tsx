@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
-import { irregularVerbs } from './grammarGuide';
+import { irregularVerbs } from './grammarTopics';
 import { GrammarGuide } from './GrammarGuide';
 
 afterEach(() => { vi.restoreAllMocks(); });

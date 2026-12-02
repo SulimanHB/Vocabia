@@ -54,11 +54,10 @@ export const wordRoutes = (db: Database): ApiRoute[] => [
     if (!validId(req.params.id)) return invalidId;
     const parsed = z.object({ mark: z.enum(['known', 'difficult']) }).strict().safeParse(req.body);
     if (!parsed.success) return reply(400, { error: 'La marca de estudio no es válida.' });
-    // Leitner: «La sabía» sube un nivel (repaso en 1, 3 y 7 días); «Me costó» vuelve al nivel 0 y a mañana.
-    // En SET, review_level es aún el valor anterior: nivel y fecha se calculan desde el mismo punto.
+    // Leitner: «La sabía» sube un nivel (repaso en 1, 3 y 7 días) solo si ya tocaba repasarla, así que marcar
+    // la misma palabra varias veces el mismo día (ejemplos, formas) no la adelanta; «Me costó» vuelve al nivel 0 y a mañana.
+    // El repaso cae al inicio del día, como cuenta «Repasar hoy». En SET, review_level y due_at aún son los valores anteriores.
     const result = await db.query<{ id: number; studyMark: 'known' | 'difficult'; reviewLevel: number; dueAt: string }>(
-      // «La sabía» solo sube de nivel si ya tocaba repasarla: repetirla el mismo día (palabra, ejemplos, formas) no la adelanta.
-      // El repaso cae al inicio del día para que coincida con «Repasar hoy», que cuenta por días de calendario.
       `UPDATE words SET study_mark=$1::text,
         review_level=CASE WHEN $1::text<>'known' THEN 0 WHEN due_at > NOW() THEN review_level ELSE LEAST(review_level + 1, 3) END,
         due_at=CASE WHEN $1::text='known' AND due_at > NOW() THEN due_at
