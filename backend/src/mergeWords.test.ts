@@ -45,7 +45,8 @@ it('une contenido y colecciones, conserva la segunda tarjeta hasta que se confir
   await request(app).post(`/api/words/merge/${latest.body.id}/undo`).set('Content-Type', 'application/json').expect(200);
   const restored = (await request(app).get('/api/words').expect(200)).body;
   expect(restored.find((item: { id: number }) => item.id === source.body.id)).toMatchObject({
-    notes: 'Nota A2', examples: sourceWord.examples, collectionIds: [a2.body.id], studyMark: 'difficult',
+    notes: 'Nota A2', examples: sourceWord.examples, collectionIds: [a2.body.id], studyMark: 'difficult', reviewLevel: 0,
+    dueAt: expect.any(String),
   });
   expect(restored.find((item: { id: number }) => item.id === keep.body.id)).toMatchObject({
     notes: mergedWord.notes, collectionIds: [a1.body.id, a2.body.id],
@@ -55,7 +56,8 @@ it('une contenido y colecciones, conserva la segunda tarjeta hasta que se confir
   await request(app).post(`/api/words/merge/${previous.body.id}/undo`).set('Content-Type', 'application/json').expect(200);
   const original = (await request(app).get('/api/words').expect(200)).body;
   expect(original.find((item: { id: number }) => item.id === keep.body.id)).toMatchObject({
-    notes: 'Nota A1', examples: base.examples, collectionIds: [a1.body.id], studyMark: 'known',
+    notes: 'Nota A1', examples: base.examples, collectionIds: [a1.body.id], studyMark: 'known', reviewLevel: 1,
+    dueAt: expect.any(String),
   });
 });
 

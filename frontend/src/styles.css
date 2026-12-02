@@ -2391,6 +2391,12 @@ dialog::backdrop {
 .practice-toggle .primary {
   min-height: 44px;
 }
+.practice-review-hint {
+  margin-top: -10px;
+  color: var(--c-627567);
+  font-size: 12px;
+  line-height: 1.45;
+}
 .practice-options {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(220px,1fr));

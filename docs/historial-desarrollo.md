@@ -446,6 +446,10 @@ Se revisó el proyecto con varias auditorías (seguridad, accesibilidad y diseñ
 
 `npm test` pasó 49 pruebas del backend y 97 del frontend; `lint`, `typecheck`, `build` y `npm run test:postgres` terminaron correctamente y `npm audit` no encontró vulnerabilidades. La interfaz se comprobó en Chromium a 320, 375, 390 y 1440 px.
 
+### Repetición espaciada — 2 de diciembre de 2026
+
+Cada palabra guarda un nivel (0-3) y la fecha de su próximo repaso (migración `008_spaced_review`). «La sabía» sube un nivel y aplaza el repaso 1, 3 o 7 días; «Me costó» vuelve al nivel 0 y a mañana. El cálculo se hace en una sola instrucción SQL al guardar la marca, así que funciona igual en PostgreSQL, en PGlite local y en la demo del navegador. Estudio muestra «Repasar hoy (N)» con las palabras pendientes del día (por fecha de calendario, no por hora exacta) y, si no queda ninguna, cuándo es el próximo repaso. Deshacer una fusión restaura también el progreso de repaso.
+
 ## API
 
 | Método | Ruta | Resultado |

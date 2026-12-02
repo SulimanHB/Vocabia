@@ -47,7 +47,7 @@ Las capturas muestran la **demo local** en escritorio. La interfaz también se a
 1. En **Diccionario**, mira el idioma de referencia en el botón con bandera de la cabecera y elige otra bandera para estudiar otro idioma. Si cambias la interfaz a inglés, verás las tarjetas de inglés a español.
 2. Pulsa **Ver una tarjeta** o baja hasta **Mi colección**. Lee un ejemplo y prueba **Escuchar** o el botón del caracol, que lee la palabra despacio.
 3. Filtra por **Verbos** o entra en una colección como **A1**. Pulsa **Añadir palabra** si quieres crear una tarjeta de prueba.
-4. Entra en **Estudio** desde la cabecera y pulsa **Practicar (N)**. Marca alguna palabra con **Me costó**: al final de la ronda, el resumen te ofrece repasar solo las difíciles.
+4. Entra en **Estudio** desde la cabecera y pulsa **Repasar hoy (N)**. Marca alguna palabra con **Me costó**: al final de la ronda, el resumen te ofrece repasar solo las difíciles.
 5. Prueba el interruptor de sol y luna para cambiar entre tema claro y oscuro.
 
 En la demo, los cambios son temporales. Puedes experimentar sin alterar las tarjetas de otro visitante.
@@ -59,6 +59,7 @@ En la demo, los cambios son temporales. Puedes experimentar sin alterar las tarj
 - Guardar formas de verbos en inglés y escucharlas desde la tarjeta cuando estén disponibles. Cada palabra se puede escuchar también a velocidad lenta.
 - Importar y exportar colecciones en JSON. Antes de importar, puedes revisar qué entrará.
 - Detectar tarjetas coincidentes y preparar una fusión de ejemplos, notas y formas verbales con vista previa y opción de deshacer.
+- Repasar cada día solo lo que toca (**repetición espaciada**): «La sabía» aplaza la palabra 1, 3 y luego 7 días; «Me costó» la trae de vuelta mañana.
 - Practicar con ejercicios escritos, de escucha y de pronunciación. Si una traducción tiene varias opciones («averiguar / entender»), vale cualquiera de ellas. Al terminar, el resumen cuenta las palabras que sabías y las que te costaron, y ofrece repasar las difíciles. El progreso de estudio pertenece a la sesión local; no se incluye en las colecciones exportadas.
 - Usar la aplicación en tema claro u oscuro, con teclado y con lector de pantalla.
 

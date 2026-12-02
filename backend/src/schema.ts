@@ -1,7 +1,7 @@
 import type { Database } from './db.js';
 
 export const migrations = ['001_initial', '002_example_translations', '003_english_verb_forms', '004_collections',
-  '005_study_rounds', '006_merge_history', '007_word_study_mark'];
+  '005_study_rounds', '006_merge_history', '007_word_study_mark', '008_spaced_review'];
 
 // readSql obtiene el texto de cada migración: del disco en Node, empaquetado en el navegador.
 export async function applySchema(db: Database, readSql: (name: string) => Promise<string> | string, seed = true) {

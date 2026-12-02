@@ -1,5 +1,6 @@
 import { useId, useState, type MouseEvent } from 'react';
-import { getErrorMessage, type Word, type WordInput } from './model';
+import { getErrorMessage, type StudyMarkResult, type Word, type WordInput } from './model';
+import { daysUntilNextReview, isDueToday } from './review';
 import { formatText, interfaceText } from './interfaceText';
 import { StudyLanguages } from './StudyLanguages';
 import { StudyCollectionFilter } from './StudyCollectionFilter';
@@ -10,7 +11,7 @@ import { StudyHistory } from './StudyHistory';
 import { appNavigationText } from './appNavigationText';
 import { studyMarkText } from './studyMarkText';
 
-type Practice = 'regular' | 'difficult' | 'listening' | 'speaking' | null;
+type Practice = 'due' | 'regular' | 'difficult' | 'listening' | 'speaking' | null;
 
 interface Props {
   referenceLanguage: WordInput['sourceLanguage'];
@@ -24,7 +25,7 @@ interface Props {
   onCollectionChange: (id: number | null) => void;
   onRetry: () => void;
   onGoDictionary: (event: MouseEvent<HTMLAnchorElement>) => void;
-  onMark: (wordId: number, mark: 'known' | 'difficult') => void;
+  onMark: (result: StudyMarkResult) => void;
 }
 
 export function StudyPage({ referenceLanguage, studyLanguage, selectedCollectionId, revision, words, loading, error,
@@ -35,6 +36,10 @@ export function StudyPage({ referenceLanguage, studyLanguage, selectedCollection
   const regular = studyModeText[referenceLanguage];
   const marks = studyMarkText[referenceLanguage];
   const difficultWords = words.filter(word => word.studyMark === 'difficult');
+  const dueWords = words.filter(word => isDueToday(word.dueAt));
+  const nextReview = daysUntilNextReview(words);
+  const reviewHint = dueWords.length ? nav.reviewHint : nextReview === null ? nav.reviewNone
+    : formatText(nav.reviewDone, { when: new Intl.RelativeTimeFormat(referenceLanguage, { numeric: 'auto' }).format(nextReview, 'day') });
   const hintId = useId();
 
   return <>
@@ -52,8 +57,14 @@ export function StudyPage({ referenceLanguage, studyLanguage, selectedCollection
       </div> : <>
         <div className="practice-toggle">
           {practice === null ? <>
-            <button type="button" className="primary" onClick={() => setPractice('regular')}>{regular.practice} ({words.length})</button>
+            <button type="button" className="primary" disabled={dueWords.length === 0} aria-describedby={`${hintId}-due`}
+              onClick={() => setPractice('due')}>{nav.reviewToday} ({dueWords.length})</button>
+            <p id={`${hintId}-due`} className="practice-review-hint">{reviewHint}</p>
             <ul className="practice-options">
+              <li>
+                <button type="button" className="secondary" aria-describedby={`${hintId}-all`} onClick={() => setPractice('regular')}>{regular.practice} ({words.length})</button>
+                <p id={`${hintId}-all`}>{nav.practiceAllHint}</p>
+              </li>
               <li>
                 <button type="button" className="secondary practice-difficult-button" disabled={difficultWords.length === 0}
                   aria-describedby={`${hintId}-difficult`} onClick={() => setPractice('difficult')}>{marks.retryDifficult} ({difficultWords.length})</button>
@@ -72,7 +83,9 @@ export function StudyPage({ referenceLanguage, studyLanguage, selectedCollection
         </div>
         {practice === 'listening' && <ListeningExercise words={words} language={referenceLanguage} studyLanguage={studyLanguage} />}
         {practice === 'speaking' && <SpeakingExercise words={words} language={referenceLanguage} studyLanguage={studyLanguage} />}
-        {(practice === 'regular' || practice === 'difficult') && <StudyMode key={practice} words={practice === 'difficult' ? difficultWords : words}
+        {(practice === 'due' || practice === 'regular' || practice === 'difficult') && <StudyMode key={practice}
+          words={practice === 'due' ? dueWords : practice === 'difficult' ? difficultWords : words}
+          remainingToday={practice === 'due' ? dueWords.length : undefined}
           language={referenceLanguage} studyLanguage={studyLanguage} difficultOnly={practice === 'difficult'} onMark={onMark} onNoWords={() => setPractice(null)}
           onPracticeDifficult={() => setPractice('difficult')} />}
       </>}
