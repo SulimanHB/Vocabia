@@ -5,6 +5,7 @@ import { createLocalApi } from '../../backend/src/localApi.js';
 
 // Demo estática: cada visitante tiene su propia base PGlite en memoria, dentro de su navegador.
 // No hay servidor que pagar ni que se sature; los cambios se pierden al recargar.
+// shortcut: la caché de módulos de Vitest no ve migraciones nuevas; si un test no la encuentra, borra node_modules/.vitest-cache.
 const migrations = import.meta.glob<string>('../../database/*.sql', { query: '?raw', import: 'default', eager: true });
 
 let api: ReturnType<typeof start> | null = null;

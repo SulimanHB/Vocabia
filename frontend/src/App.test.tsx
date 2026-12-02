@@ -41,7 +41,8 @@ beforeEach(() => {
       const mark = JSON.parse(options.body as string).mark;
       const item = words.find(word => word.id === id)!;
       item.studyMark = mark;
-      return new Response(JSON.stringify({ id, studyMark: mark }));
+      item.dueAt = new Date(Date.now() + 86_400_000).toISOString();
+      return new Response(JSON.stringify({ id, studyMark: mark, dueAt: item.dueAt }));
     }
     if (method === 'GET') {
       lastSearch = path.search;
@@ -582,6 +583,28 @@ describe('Colección de palabras', () => {
     expect(exercise.queryByText('sleep')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Volver a Estudio' }));
     expect(screen.getByRole('heading', { name: 'Palabras disponibles: 1' })).toBeVisible();
+  });
+
+  it('«Repasar hoy» practica solo las palabras pendientes y avisa del próximo repaso', async () => {
+    words = [
+      { ...words[0], id: 1, term: 'dormir', translation: 'sleep', dueAt: null },
+      { ...words[0], id: 2, term: 'beber', translation: 'drink', dueAt: new Date(Date.now() + 3 * 86_400_000).toISOString() },
+    ];
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByRole('heading', { name: 'dormir' });
+    await user.click(within(screen.getByRole('navigation', { name: 'Secciones' })).getByRole('link', { name: 'Estudio' }));
+    await user.click(await screen.findByRole('button', { name: 'Repasar hoy (1)' }));
+    const exercise = within(screen.getByRole('region', { name: 'Practicar' }));
+    expect(exercise.getByRole('heading', { name: 'dormir' })).toBeVisible();
+    await user.click(exercise.getByRole('button', { name: 'Mostrar respuesta' }));
+    await user.click(exercise.getByRole('button', { name: 'La sabía' }));
+    await user.click(exercise.getByRole('button', { name: 'Ver resumen' }));
+    expect(await exercise.findByText('¡Repaso de hoy completado!')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Volver a Estudio' }));
+    const review = screen.getByRole('button', { name: 'Repasar hoy (0)' });
+    expect(review).toBeDisabled();
+    expect(review).toHaveAccessibleDescription('Nada pendiente para hoy. Próximo repaso: mañana.');
   });
 
   it('resume las marcas de la ronda y ofrece repasar las difíciles desde el resumen', async () => {

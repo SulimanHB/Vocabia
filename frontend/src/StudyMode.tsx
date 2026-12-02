@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { request, type StudyRound, type Word, type WordInput } from './model';
+import { request, type StudyMarkResult, type StudyRound, type Word, type WordInput } from './model';
 import { verbFormsText } from './verbFormsText';
 import { StudyHistory } from './StudyHistory';
 import { studyMarkText } from './studyMarkText';
@@ -26,15 +26,15 @@ const sentenceLabels: Record<WordInput['sourceLanguage'], string> = {
 
 const roundSummaryText: Record<WordInput['sourceLanguage'], {
   view: string; title: string; reviewed: string; written: string; matched: string; help: string;
-  saving: string; saved: string; saveError: string;
+  saving: string; saved: string; saveError: string; remaining: string; reviewComplete: string;
 }> = {
-  es: { view: 'Ver resumen', title: 'Resumen de la ronda', reviewed: 'Preguntas repasadas', written: 'Respuestas escritas', matched: 'Coincidencias con lo guardado', help: 'Mostrar una respuesta no cuenta como intento. Otra traducción también podría ser válida.', saving: 'Guardando la ronda…', saved: 'Ronda guardada en el historial.', saveError: 'No se pudo confirmar si la ronda se guardó. Consulta el historial antes de repetirla.' },
-  en: { view: 'View summary', title: 'Round summary', reviewed: 'Questions reviewed', written: 'Answers typed', matched: 'Matches with saved answers', help: 'Revealing an answer does not count as an attempt. Another translation may also be valid.', saving: 'Saving round…', saved: 'Round saved to history.', saveError: 'Could not confirm whether the round was saved. Check the history before repeating it.' },
-  fr: { view: 'Voir le résumé', title: 'Résumé de la série', reviewed: 'Questions révisées', written: 'Réponses écrites', matched: 'Correspondances avec les réponses enregistrées', help: 'Afficher une réponse ne compte pas comme une tentative. Une autre traduction peut aussi être valable.', saving: 'Enregistrement de la série…', saved: 'Série enregistrée dans l’historique.', saveError: 'Impossible de confirmer l’enregistrement. Vérifiez l’historique avant de recommencer.' },
-  de: { view: 'Zusammenfassung ansehen', title: 'Rundenübersicht', reviewed: 'Geübte Fragen', written: 'Geschriebene Antworten', matched: 'Übereinstimmungen mit gespeicherten Antworten', help: 'Das Anzeigen einer Antwort zählt nicht als Versuch. Eine andere Übersetzung kann ebenfalls richtig sein.', saving: 'Runde wird gespeichert…', saved: 'Runde im Verlauf gespeichert.', saveError: 'Es konnte nicht bestätigt werden, ob die Runde gespeichert wurde. Prüfe den Verlauf vor einer Wiederholung.' },
-  it: { view: 'Vedi riepilogo', title: 'Riepilogo del turno', reviewed: 'Domande ripassate', written: 'Risposte scritte', matched: 'Corrispondenze con le risposte salvate', help: 'Mostrare una risposta non conta come tentativo. Anche un’altra traduzione può essere valida.', saving: 'Salvataggio del turno…', saved: 'Turno salvato nella cronologia.', saveError: 'Impossibile confermare il salvataggio. Controlla la cronologia prima di ripetere il turno.' },
-  pt: { view: 'Ver resumo', title: 'Resumo da ronda', reviewed: 'Perguntas revistas', written: 'Respostas escritas', matched: 'Correspondências com as respostas guardadas', help: 'Mostrar uma resposta não conta como tentativa. Outra tradução também pode ser válida.', saving: 'A guardar a ronda…', saved: 'Ronda guardada no histórico.', saveError: 'Não foi possível confirmar se a ronda foi guardada. Consulta o histórico antes de a repetir.' },
-  ja: { view: '結果を見る', title: 'ラウンドの結果', reviewed: '復習した問題', written: '入力した回答', matched: '保存済みの回答と一致', help: '答えを表示するだけでは回答に数えません。ほかの訳も正しい場合があります。', saving: 'ラウンドを保存中…', saved: '履歴に保存しました。', saveError: '保存できたか確認できませんでした。もう一度行う前に履歴を確認してください。' },
+  es: { view: 'Ver resumen', title: 'Resumen de la ronda', reviewed: 'Preguntas repasadas', written: 'Respuestas escritas', matched: 'Coincidencias con lo guardado', help: 'Mostrar una respuesta no cuenta como intento. Otra traducción también podría ser válida.', saving: 'Guardando la ronda…', saved: 'Ronda guardada en el historial.', saveError: 'No se pudo confirmar si la ronda se guardó. Consulta el historial antes de repetirla.', remaining: 'Pendientes para hoy: {count}.', reviewComplete: '¡Repaso de hoy completado!' },
+  en: { view: 'View summary', title: 'Round summary', reviewed: 'Questions reviewed', written: 'Answers typed', matched: 'Matches with saved answers', help: 'Revealing an answer does not count as an attempt. Another translation may also be valid.', saving: 'Saving round…', saved: 'Round saved to history.', saveError: 'Could not confirm whether the round was saved. Check the history before repeating it.', remaining: 'Still due today: {count}.', reviewComplete: 'Today’s review is complete!' },
+  fr: { view: 'Voir le résumé', title: 'Résumé de la série', reviewed: 'Questions révisées', written: 'Réponses écrites', matched: 'Correspondances avec les réponses enregistrées', help: 'Afficher une réponse ne compte pas comme une tentative. Une autre traduction peut aussi être valable.', saving: 'Enregistrement de la série…', saved: 'Série enregistrée dans l’historique.', saveError: 'Impossible de confirmer l’enregistrement. Vérifiez l’historique avant de recommencer.', remaining: 'Encore à réviser aujourd’hui : {count}.', reviewComplete: 'Révision du jour terminée !' },
+  de: { view: 'Zusammenfassung ansehen', title: 'Rundenübersicht', reviewed: 'Geübte Fragen', written: 'Geschriebene Antworten', matched: 'Übereinstimmungen mit gespeicherten Antworten', help: 'Das Anzeigen einer Antwort zählt nicht als Versuch. Eine andere Übersetzung kann ebenfalls richtig sein.', saving: 'Runde wird gespeichert…', saved: 'Runde im Verlauf gespeichert.', saveError: 'Es konnte nicht bestätigt werden, ob die Runde gespeichert wurde. Prüfe den Verlauf vor einer Wiederholung.', remaining: 'Heute noch fällig: {count}.', reviewComplete: 'Die heutige Wiederholung ist geschafft!' },
+  it: { view: 'Vedi riepilogo', title: 'Riepilogo del turno', reviewed: 'Domande ripassate', written: 'Risposte scritte', matched: 'Corrispondenze con le risposte salvate', help: 'Mostrare una risposta non conta come tentativo. Anche un’altra traduzione può essere valida.', saving: 'Salvataggio del turno…', saved: 'Turno salvato nella cronologia.', saveError: 'Impossibile confermare il salvataggio. Controlla la cronologia prima di ripetere il turno.', remaining: 'Ancora da ripassare oggi: {count}.', reviewComplete: 'Ripasso di oggi completato!' },
+  pt: { view: 'Ver resumo', title: 'Resumo da ronda', reviewed: 'Perguntas revistas', written: 'Respostas escritas', matched: 'Correspondências com as respostas guardadas', help: 'Mostrar uma resposta não conta como tentativa. Outra tradução também pode ser válida.', saving: 'A guardar a ronda…', saved: 'Ronda guardada no histórico.', saveError: 'Não foi possível confirmar se a ronda foi guardada. Consulta o histórico antes de a repetir.', remaining: 'Ainda por rever hoje: {count}.', reviewComplete: 'Revisão de hoje concluída!' },
+  ja: { view: '結果を見る', title: 'ラウンドの結果', reviewed: '復習した問題', written: '入力した回答', matched: '保存済みの回答と一致', help: '答えを表示するだけでは回答に数えません。ほかの訳も正しい場合があります。', saving: 'ラウンドを保存中…', saved: '履歴に保存しました。', saveError: '保存できたか確認できませんでした。もう一度行う前に履歴を確認してください。', remaining: '今日の残りの復習：{count}語', reviewComplete: '今日の復習が完了しました！' },
 };
 
 type QuestionKind = 'base' | 'past' | 'pastParticiple' | 'ing' | 'example';
@@ -64,12 +64,14 @@ interface Props {
   language: WordInput['sourceLanguage'];
   studyLanguage: WordInput['targetLanguage'];
   difficultOnly?: boolean;
-  onMark?: (wordId: number, mark: 'known' | 'difficult') => void;
+  onMark?: (result: StudyMarkResult) => void;
   onNoWords?: () => void;
   onPracticeDifficult?: () => void;
+  /** En «Repasar hoy»: cuántas palabras siguen pendientes, para el resumen. */
+  remainingToday?: number;
 }
 
-export function StudyMode({ words, language, studyLanguage, difficultOnly = false, onMark, onNoWords, onPracticeDifficult }: Props) {
+export function StudyMode({ words, language, studyLanguage, difficultOnly = false, onMark, onNoWords, onPracticeDifficult, remainingToday }: Props) {
   const [deck, setDeck] = useState(() => shuffle(makeQuestions(words)));
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -147,10 +149,10 @@ export function StudyMode({ words, language, studyLanguage, difficultOnly = fals
     setRatingBusy(true);
     setRatingError(false);
     try {
-      await request(`/words/${word.id}/study-mark`, { method: 'PUT', body: JSON.stringify({ mark }) });
+      const result = await request<StudyMarkResult>(`/words/${word.id}/study-mark`, { method: 'PUT', body: JSON.stringify({ mark }) });
       setRatedWords(current => ({ ...current, [word.id]: mark }));
       setRoundMarks(current => ({ ...current, [word.id]: mark }));
-      onMark?.(word.id, mark);
+      onMark?.({ ...result, id: word.id, studyMark: mark });
     } catch { setRatingError(true); }
     finally { setRatingBusy(false); }
   }
@@ -179,6 +181,7 @@ export function StudyMode({ words, language, studyLanguage, difficultOnly = fals
     </dl>
     <p>{summary.help}</p>
     <p className={saveStatus === 'error' ? 'study-save-error' : 'study-save-status'} role="status">{saveStatus === 'saving' ? summary.saving : saveStatus === 'saved' ? summary.saved : saveStatus === 'error' ? summary.saveError : ''}</p>
+    {remainingToday !== undefined && <p className="study-save-status">{remainingToday ? summary.remaining.replace('{count}', String(remainingToday)) : summary.reviewComplete}</p>}
     <div className="practice-actions">
       {!difficultOnly && difficultTotal > 0 && onPracticeDifficult && <button type="button" className="secondary" onClick={onPracticeDifficult}>{markCopy.retryDifficult} ({difficultTotal})</button>}
       <button type="button" className="primary" disabled={saveStatus === 'saving'} onClick={startRound}>{copy.newRound}</button>

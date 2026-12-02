@@ -166,7 +166,7 @@ export function App() {
         selectedCollectionId={selectedCollectionId} revision={revision} words={visibleWords} loading={loading} error={error}
         onStudyLanguageChange={changeStudyLanguage} onCollectionChange={setSelectedCollectionId} onRetry={() => setRevision(value => value + 1)}
         onGoDictionary={event => followInternalLink(event, 'dictionary')}
-        onMark={(wordId, mark) => setWords(current => current.map(word => word.id === wordId ? { ...word, studyMark: mark } : word))} />}
+        onMark={result => setWords(current => current.map(word => word.id === result.id ? { ...word, ...result } : word))} />}
       <footer lang={referenceLanguage}><span>vocabia · {text.footer}</span><span className="footer-message">{text.footerMessage}</span>
         <p className="footer-credit">{text.madeBy} <a href="https://portfolio-pi-ten-35.vercel.app">Suliman Hassan El Boutaybi</a> · <a href="https://github.com/SulimanHB/Vocabia">GitHub</a></p></footer>
     </main>

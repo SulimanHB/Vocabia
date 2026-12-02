@@ -3,7 +3,7 @@ import type { Database } from './db.js';
 import { reply, type ApiRoute } from './http.js';
 import { filtersSchema, validId, wordCreationFiltersSchema, wordSchema } from './validation.js';
 
-const columns = `id, term, translation, source_language AS "sourceLanguage", target_language AS "targetLanguage", word_type AS "wordType", notes, examples, english_verb_forms AS "englishVerbForms", study_mark AS "studyMark"`;
+const columns = `id, term, translation, source_language AS "sourceLanguage", target_language AS "targetLanguage", word_type AS "wordType", notes, examples, english_verb_forms AS "englishVerbForms", study_mark AS "studyMark", review_level AS "reviewLevel", due_at AS "dueAt"`;
 const invalidId = reply(400, { error: 'El identificador no es válido.' });
 
 export const wordRoutes = (db: Database): ApiRoute[] => [
@@ -54,8 +54,13 @@ export const wordRoutes = (db: Database): ApiRoute[] => [
     if (!validId(req.params.id)) return invalidId;
     const parsed = z.object({ mark: z.enum(['known', 'difficult']) }).strict().safeParse(req.body);
     if (!parsed.success) return reply(400, { error: 'La marca de estudio no es válida.' });
-    const result = await db.query<{ id: number; studyMark: 'known' | 'difficult' }>(
-      'UPDATE words SET study_mark=$1 WHERE id=$2 RETURNING id,study_mark AS "studyMark"',
+    // Leitner: «La sabía» sube un nivel (repaso en 1, 3 y 7 días); «Me costó» vuelve al nivel 0 y a mañana.
+    // En SET, review_level es aún el valor anterior: nivel y fecha se calculan desde el mismo punto.
+    const result = await db.query<{ id: number; studyMark: 'known' | 'difficult'; reviewLevel: number; dueAt: string }>(
+      `UPDATE words SET study_mark=$1::text,
+        review_level=CASE WHEN $1::text='known' THEN LEAST(review_level + 1, 3) ELSE 0 END,
+        due_at=NOW() + (CASE WHEN $1::text='known' THEN (ARRAY[1,3,7])[LEAST(review_level + 1, 3)] ELSE 1 END) * INTERVAL '1 day'
+      WHERE id=$2 RETURNING id,study_mark AS "studyMark",review_level AS "reviewLevel",due_at AS "dueAt"`,
       [parsed.data.mark, Number(req.params.id)]);
     if (!result.rows.length) return reply(404, { error: 'Esta palabra ya no existe.' });
     return reply(200, result.rows[0]);

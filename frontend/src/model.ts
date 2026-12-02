@@ -16,7 +16,12 @@ export interface WordInput {
   notes: string;
   examples: Example[];
 }
-export interface Word extends WordInput { id: number; collectionIds?: number[]; studyMark?: 'known' | 'difficult' | null }
+export interface Word extends WordInput {
+  id: number; collectionIds?: number[]; studyMark?: 'known' | 'difficult' | null;
+  /** Repetición espaciada: nivel 0-3 y fecha del próximo repaso (null = nunca estudiada). */
+  reviewLevel?: number; dueAt?: string | null;
+}
+export type StudyMarkResult = Pick<Word, 'id' | 'studyMark' | 'reviewLevel' | 'dueAt'>;
 export interface Collection {
   id: number;
   name: string;

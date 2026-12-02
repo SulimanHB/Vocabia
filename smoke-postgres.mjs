@@ -38,7 +38,7 @@ try {
   const migrations = await db.query('SELECT name FROM app_migrations ORDER BY name');
   assert.deepEqual(migrations.rows.map(row => row.name), [
     '001_initial', '002_example_translations', '003_english_verb_forms', '004_collections',
-    '005_study_rounds', '006_merge_history', '007_word_study_mark',
+    '005_study_rounds', '006_merge_history', '007_word_study_mark', '008_spaced_review',
   ]);
   console.log('OK: conexión, migraciones iniciales y segundo arranque');
 

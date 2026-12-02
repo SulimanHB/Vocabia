@@ -11,6 +11,26 @@ beforeAll(async () => { await initializeDatabase(db, false); }, 30000);
 afterAll(async () => { await db.close(); });
 
 describe('API y SQL del diccionario', () => {
+  it('programa el próximo repaso: «La sabía» sube de nivel hasta 7 días y «Me costó» vuelve mañana', async () => {
+    const created = await request(app).post('/api/words').send({ ...word, term: 'repaso espaciado' }).expect(201);
+    const id = created.body.id;
+    try {
+      expect(created.body).toMatchObject({ reviewLevel: 0, dueAt: null });
+      const days = (dueAt: string) => Math.round((Date.parse(dueAt) - Date.now()) / 86_400_000);
+      const mark = async (value: string) => (await request(app).put(`/api/words/${id}/study-mark`).send({ mark: value }).expect(200)).body;
+      for (const [level, interval] of [[1, 1], [2, 3], [3, 7], [3, 7]]) {
+        const marked = await mark('known');
+        expect(marked).toMatchObject({ studyMark: 'known', reviewLevel: level });
+        expect(days(marked.dueAt)).toBe(interval);
+      }
+      const difficult = await mark('difficult');
+      expect(difficult).toMatchObject({ studyMark: 'difficult', reviewLevel: 0 });
+      expect(days(difficult.dueAt)).toBe(1);
+      const listed = (await request(app).get('/api/words').expect(200)).body.find((item: { id: number }) => item.id === id);
+      expect(listed).toMatchObject({ reviewLevel: 0, dueAt: difficult.dueAt });
+    } finally { await request(app).delete(`/api/words/${id}`).set('Content-Type', 'application/json').expect(204); }
+  });
+
   it('valida collectionId igual que el resto de identificadores', async () => {
     for (const id of ['0x10', '1e1', ' 5', '0']) {
       await request(app).get('/api/words').query({ collectionId: id }).expect(400);
@@ -43,7 +63,7 @@ describe('API y SQL del diccionario', () => {
       expect(created.body.studyMark).toBeNull();
       await request(app).put(`/api/words/${id}/study-mark`).send({ mark: 'difícil' }).expect(400);
       await request(app).put(`/api/words/${id}/study-mark`).send({ mark: 'difficult' }).expect(200)
-        .then(response => expect(response.body).toEqual({ id, studyMark: 'difficult' }));
+        .then(response => expect(response.body).toMatchObject({ id, studyMark: 'difficult', reviewLevel: 0 }));
       await request(app).put(`/api/words/${id}`).send({ ...word, term: 'marca de estudio', notes: 'Editada.' }).expect(200);
       const afterEdit = (await request(app).get('/api/words').expect(200)).body.find((item: { id: number }) => item.id === id);
       expect(afterEdit).toMatchObject({ studyMark: 'difficult', notes: 'Editada.' });
