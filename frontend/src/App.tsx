@@ -167,7 +167,8 @@ export function App() {
         onStudyLanguageChange={changeStudyLanguage} onCollectionChange={setSelectedCollectionId} onRetry={() => setRevision(value => value + 1)}
         onGoDictionary={event => followInternalLink(event, 'dictionary')}
         onMark={(wordId, mark) => setWords(current => current.map(word => word.id === wordId ? { ...word, studyMark: mark } : word))} />}
-      <footer lang={referenceLanguage}><span>vocabia · {text.footer}</span><span>{text.footerMessage}</span></footer>
+      <footer lang={referenceLanguage}><span>vocabia · {text.footer}</span><span className="footer-message">{text.footerMessage}</span>
+        <p className="footer-credit">{text.madeBy} <a href="https://portfolio-pi-ten-35.vercel.app">Suliman Hassan El Boutaybi</a> · <a href="https://github.com/SulimanHB/Vocabia">GitHub</a></p></footer>
     </main>
     <dialog ref={editor} aria-labelledby="editor-title" onCancel={event => { if (busy) event.preventDefault(); }} onClose={() => { setEditing(null); setEditorOpen(false); }}>
       <div className="dialog-heading"><h2 id="editor-title">{editing ? ui.editTitle : ui.newTitle}</h2><button className="close-button" aria-label={ui.closeForm} disabled={busy} onClick={() => editor.current?.close()}>×</button></div>
