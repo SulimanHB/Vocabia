@@ -49,15 +49,20 @@ test('dictado: escribe la frase que suena y la corrige', async ({ page }) => {
   await expect(page.getByText(/^La frase era:/)).toBeVisible();
 });
 
-test('guía de gramática con test de verbos irregulares', async ({ page }) => {
+test('libro de gramática: pasa de página y pone a prueba los verbos irregulares', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Guía de gramática inglesa' }).click();
-  const guide = page.getByRole('dialog', { name: 'Gramática inglesa' });
-  await guide.getByText('Verbos irregulares (50 más usados)').click();
-  await expect(guide.getByRole('row')).toHaveCount(51);
-  await guide.getByRole('button', { name: 'Ponerme a prueba (5 verbos)' }).click();
-  await guide.getByLabel('Pasado simple').fill('x');
-  await guide.getByLabel('Participio').fill('x');
-  await guide.getByRole('button', { name: 'Comprobar' }).click();
-  await expect(guide.getByRole('status')).toContainText('No del todo.');
+  await page.getByRole('link', { name: 'Gramática' }).click();
+  await expect(page).toHaveURL(/\/gramatica$/);
+  await expect(page.getByRole('cell', { name: 'yo · me (a mí) · mi · mío' })).toBeVisible();
+  await page.getByRole('button', { name: /Siguiente/ }).click();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('This, that, these, those');
+  await page.getByRole('button', { name: /Verbos irregulares/ }).click();
+  await expect(page.getByRole('row')).toHaveCount(51);
+  await page.getByRole('button', { name: 'Ponerme a prueba (5 verbos)' }).click();
+  await page.getByLabel('Pasado simple').fill('x');
+  await page.getByLabel('Participio').fill('x');
+  await page.getByRole('button', { name: 'Comprobar' }).click();
+  await expect(page.getByText('No del todo.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText('Verbos irregulares');
 });

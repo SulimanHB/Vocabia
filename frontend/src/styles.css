@@ -2658,7 +2658,7 @@ dialog::backdrop {
   font-size: 0.875rem;
 }
 @media(max-width:440px) {
-  /* Sin el nombre, la cabecera cabe con los botones de gramática, tema e idioma; el enlace mantiene su aria-label. */
+  /* Sin el nombre, la cabecera cabe con las secciones y los botones de tema e idioma; el enlace mantiene su aria-label. */
   .brand {
     font-size: 0;
   }
@@ -2670,8 +2670,17 @@ dialog::backdrop {
   .topbar {
     gap: 2px;
   }
+  .topbar .app-nav {
+    gap: 0;
+  }
   .topbar .app-nav a {
-    padding: 8px 4px;
+    padding: 8px 3px;
+    font-size: 10.5px;
+  }
+  .topbar .language-button {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
   }
 }
 @media(max-width:380px) {
@@ -2681,30 +2690,6 @@ dialog::backdrop {
   }
 }
 
-.grammar-button svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.grammar-dialog {
-  max-width: 640px;
-}
-.grammar-topic {
-  border-top: 1px solid var(--border);
-  padding: 12px 0;
-}
-.grammar-topic summary {
-  cursor: pointer;
-  font-weight: 600;
-}
-.grammar-topic p {
-  font-size: 14px;
-  line-height: 1.55;
-}
 .grammar-examples {
   list-style: none;
   padding: 0;
@@ -2717,9 +2702,6 @@ dialog::backdrop {
   align-items: flex-start;
   font-size: 14px;
   line-height: 1.45;
-}
-.grammar-tip {
-  color: var(--c-627567);
 }
 .speaking-listen {
   display: flex;
@@ -2813,4 +2795,197 @@ dialog::backdrop {
 }
 .irregular-table-wrap {
   overflow-x: auto;
+}
+
+/* Gramática: un libro con índice y una página por capítulo que se pasa con animación. */
+.grammar-intro {
+  padding-bottom: 24px;
+}
+.grammar-book {
+  display: grid;
+  grid-template-columns: 240px minmax(0,1fr);
+  gap: 28px;
+  align-items: start;
+  padding-bottom: 48px;
+  perspective: 1600px;
+}
+.grammar-index {
+  position: sticky;
+  top: 96px;
+}
+.grammar-index ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.grammar-index button {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: left;
+}
+.grammar-index button:hover {
+  background: var(--hover);
+}
+.grammar-index button[aria-current="page"] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.grammar-index-number {
+  min-width: 1.4em;
+  font-family: 'Libre Caslon Display',Georgia,serif;
+  font-size: 16px;
+}
+.grammar-page {
+  position: relative;
+  scroll-margin-top: 96px;
+  padding: 40px 44px 28px 56px;
+  border: 1px solid var(--border);
+  border-radius: 6px 16px 16px 6px;
+  background: var(--surface);
+  box-shadow: 0 18px 50px #14251b14, 0 2px 0 var(--border), 0 4px 0 var(--surface-soft), 0 5px 0 var(--border);
+  transform-origin: left center;
+}
+/* Lomo del libro */
+.grammar-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22px;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(90deg, #14251b1f, transparent);
+}
+.grammar-page.turn-next {
+  animation: grammar-turn-next .5s cubic-bezier(.2,.7,.2,1);
+}
+.grammar-page.turn-previous {
+  animation: grammar-turn-previous .5s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes grammar-turn-next {
+  from { opacity: 0; transform: rotateY(-14deg) translateX(24px); }
+}
+@keyframes grammar-turn-previous {
+  from { opacity: 0; transform: rotateY(10deg) translateX(-24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grammar-page.turn-next,
+  .grammar-page.turn-previous {
+    animation: grammar-fade .2s ease;
+  }
+  @keyframes grammar-fade {
+    from { opacity: 0; }
+  }
+}
+.grammar-chapter-number {
+  margin: 0 0 6px;
+  color: var(--brand-dot);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.grammar-page h2 {
+  font-family: 'Libre Caslon Display',Georgia,serif;
+  font-size: clamp(30px,4vw,42px);
+  line-height: 1.1;
+  outline: none;
+}
+.grammar-page h3 {
+  margin: 26px 0 8px;
+  font-size: 16px;
+}
+.grammar-page p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.grammar-when {
+  margin-top: 16px;
+}
+.grammar-words {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.grammar-words th {
+  padding: 6px 8px;
+  border-bottom: 2px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: left;
+}
+.grammar-words td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--divider);
+  vertical-align: middle;
+}
+.grammar-words td:first-child {
+  width: 44px;
+  padding-left: 0;
+}
+.grammar-tip {
+  margin-top: 22px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--brand-dot);
+  border-radius: 0 8px 8px 0;
+  background: var(--c-fff6df);
+}
+.grammar-page-turn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--divider);
+}
+.grammar-folio {
+  color: var(--text-muted);
+  font-family: 'Libre Caslon Display',Georgia,serif;
+  font-size: 18px;
+}
+@media(max-width:760px) {
+  .grammar-book {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+  /* En móvil el índice es una tira desplazable encima de la página. */
+  .grammar-index {
+    position: static;
+    overflow-x: auto;
+  }
+  .grammar-index ol {
+    display: flex;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .grammar-index button {
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+  }
+  .grammar-index button[aria-current="page"] {
+    box-shadow: none;
+    border-color: var(--accent);
+  }
+  .grammar-page {
+    padding: 26px 18px 20px 28px;
+  }
+  .grammar-page::before {
+    width: 12px;
+  }
+  .grammar-words {
+    font-size: 13px;
+  }
 }

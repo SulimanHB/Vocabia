@@ -3,7 +3,7 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build:demo",
   "outputDirectory": "frontend/dist",
-  "rewrites": [{ "source": "/estudio", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/estudio", "destination": "/index.html" }, { "source": "/gramatica", "destination": "/index.html" }],
   "headers": [
     {
       "source": "/(.*)",

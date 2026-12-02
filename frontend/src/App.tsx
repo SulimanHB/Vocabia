@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { languages, request, type Word, type WordInput } from './model';
 import { WordForm } from './WordForm';
 import { LanguageFlag } from './LanguageFlag';
-import { GrammarGuide } from './GrammarGuide';
+import { GrammarPage } from './GrammarPage';
 import { ThemeToggle } from './ThemeToggle';
 import { presentation } from './presentation';
 import { interfaceText, formatText, type UiKey } from './interfaceText';
@@ -14,8 +14,9 @@ import { demoText } from './demoText';
 const referenceLanguageKey = 'vocabia.referenceLanguage';
 const studyLanguageKey = 'vocabia.studyLanguage';
 const isDemo = import.meta.env.MODE === 'demo';
-type AppView = 'dictionary' | 'study';
-const readView = (): AppView => window.location.pathname === '/estudio' ? 'study' : 'dictionary';
+type AppView = 'dictionary' | 'study' | 'grammar';
+const paths: Record<AppView, string> = { dictionary: '/', study: '/estudio', grammar: '/gramatica' };
+const readView = (): AppView => window.location.pathname === '/estudio' ? 'study' : window.location.pathname === '/gramatica' ? 'grammar' : 'dictionary';
 
 function readLanguagePreference(key: string, fallback: WordInput['targetLanguage']): WordInput['targetLanguage'] {
   try {
@@ -54,10 +55,12 @@ export function App() {
   // Evita mostrar resultados de la selección anterior mientras llega la nueva respuesta.
   const visibleWords = words.filter(word => word.sourceLanguage === referenceLanguage && word.targetLanguage === studyLanguage && (view === 'study' || !wordType || word.wordType === wordType) && (selectedCollectionId === null || word.collectionIds?.includes(selectedCollectionId)));
   const navCopy = appNavigationText[referenceLanguage];
+  // La guía está escrita en español y trata el inglés: solo se enlaza en esa pareja.
+  const showGrammar = view === 'grammar' || referenceLanguage === 'es' && studyLanguage === 'en';
 
   function navigate(next: AppView) {
     if (view === next) return;
-    window.history.pushState(null, '', next === 'study' ? '/estudio' : '/');
+    window.history.pushState(null, '', paths[next]);
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
     setLoading(true);
@@ -108,7 +111,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.lang = referenceLanguage;
-    document.title = `Vocabia · ${view === 'study' ? navCopy.study : navCopy.dictionary}`;
+    document.title = `Vocabia · ${view === 'study' ? navCopy.study : view === 'grammar' ? 'Gramática' : navCopy.dictionary}`;
     document.querySelector('meta[name="description"]')?.setAttribute('content', text.tagline);
   }, [referenceLanguage, view, navCopy.study, navCopy.dictionary, text.tagline]);
 
@@ -155,10 +158,10 @@ export function App() {
   }
 
   return <>
-    <header className="topbar"><a className="brand" href="/" aria-label={ui.home} onClick={event => followInternalLink(event, 'dictionary')}><span className="brand-mark" aria-hidden="true">v.</span>vocabia<span className="brand-dot">.</span></a><span className="top-caption" lang={referenceLanguage}>{text.tagline}</span><nav className="app-nav" aria-label={navCopy.nav}><a href="/" aria-current={view === 'dictionary' ? 'page' : undefined} onClick={event => followInternalLink(event, 'dictionary')}>{navCopy.dictionary}</a><a href="/estudio" aria-current={view === 'study' ? 'page' : undefined} onClick={event => followInternalLink(event, 'study')}>{navCopy.study}</a></nav><span className="personal-badge" lang={referenceLanguage}>{text.personalSpace}</span>{referenceLanguage === 'es' && studyLanguage === 'en' && <GrammarGuide />}<ThemeToggle label={ui.darkMode} /><button className="language-button" aria-label={formatText(ui.myLanguage, { language: ui.languages[referenceLanguage] })} title={ui.changeLanguage} aria-haspopup="dialog" onClick={() => languageSettings.current?.showModal()}><LanguageFlag language={referenceLanguage} /><span>{ui.languages[referenceLanguage]}</span></button></header>
+    <header className="topbar"><a className="brand" href="/" aria-label={ui.home} onClick={event => followInternalLink(event, 'dictionary')}><span className="brand-mark" aria-hidden="true">v.</span>vocabia<span className="brand-dot">.</span></a><span className="top-caption" lang={referenceLanguage}>{text.tagline}</span><nav className="app-nav" aria-label={navCopy.nav}><a href="/" aria-current={view === 'dictionary' ? 'page' : undefined} onClick={event => followInternalLink(event, 'dictionary')}>{navCopy.dictionary}</a><a href="/estudio" aria-current={view === 'study' ? 'page' : undefined} onClick={event => followInternalLink(event, 'study')}>{navCopy.study}</a>{showGrammar && <a href="/gramatica" lang="es" aria-current={view === 'grammar' ? 'page' : undefined} onClick={event => followInternalLink(event, 'grammar')}>Gramática</a>}</nav><span className="personal-badge" lang={referenceLanguage}>{text.personalSpace}</span><ThemeToggle label={ui.darkMode} /><button className="language-button" aria-label={formatText(ui.myLanguage, { language: ui.languages[referenceLanguage] })} title={ui.changeLanguage} aria-haspopup="dialog" onClick={() => languageSettings.current?.showModal()}><LanguageFlag language={referenceLanguage} /><span>{ui.languages[referenceLanguage]}</span></button></header>
     <main>
       {isDemo && <p className="demo-banner" role="note" lang={referenceLanguage}>{demoText[referenceLanguage]}</p>}
-      {view === 'dictionary' ? <DictionaryPage referenceLanguage={referenceLanguage} studyLanguage={studyLanguage}
+      {view === 'grammar' ? <GrammarPage /> : view === 'dictionary' ? <DictionaryPage referenceLanguage={referenceLanguage} studyLanguage={studyLanguage}
         selectedCollectionId={selectedCollectionId} revision={revision} words={visibleWords} loading={loading} error={error} notice={notice}
         search={search} wordType={wordType}
         onStudyLanguageChange={changeStudyLanguage} onCollectionChange={setSelectedCollectionId} onRefresh={() => setRevision(value => value + 1)}

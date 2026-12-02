@@ -2,27 +2,36 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import { irregularVerbs } from './grammarTopics';
-import { GrammarGuide } from './GrammarGuide';
+import { GrammarPage } from './GrammarPage';
 
-afterEach(() => { vi.restoreAllMocks(); });
-HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+afterEach(() => { vi.restoreAllMocks(); window.history.replaceState(null, '', '/'); });
 
-it('abre la guía y muestra cuándo usar cada tiempo con ejemplos', async () => {
+it('pasa de capítulo, recuerda el capítulo en la dirección y muestra la tabla de traducciones', async () => {
   const user = userEvent.setup();
-  render(<GrammarGuide />);
-  await user.click(screen.getByRole('button', { name: 'Guía de gramática inglesa' }));
-  expect(screen.getByRole('dialog', { name: 'Gramática inglesa' })).toBeVisible();
-  await user.click(screen.getByText('Presente perfecto'));
+  render(<GrammarPage />);
+  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Pronombres personales y posesivos');
+  expect(screen.getByRole('cell', { name: 'yo · me (a mí) · mi · mío' })).toBeVisible();
+  expect(screen.getByRole('button', { name: /Anterior/ })).toBeDisabled();
+  await user.click(screen.getByRole('button', { name: /Siguiente/ }));
+  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('This, that, these, those');
+  expect(window.location.hash).toBe('#tema-2');
+  await user.click(screen.getByRole('button', { name: /Presente perfecto/ }));
   expect(screen.getByText('I have been to Japan.')).toBeVisible();
   expect(screen.getByRole('button', { name: 'Escuchar: I have been to Japan.' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Presente perfecto/ })).toHaveAttribute('aria-current', 'page');
+});
+
+it('abre el capítulo que indica la dirección', () => {
+  window.history.replaceState(null, '', '/gramatica#tema-3');
+  render(<GrammarPage />);
+  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('There is / there are');
 });
 
 it('pone a prueba los verbos irregulares y acepta las formas alternativas', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   const user = userEvent.setup();
-  render(<GrammarGuide />);
-  await user.click(screen.getByRole('button', { name: 'Guía de gramática inglesa' }));
-  await user.click(screen.getByText('Verbos irregulares (50 más usados)'));
+  render(<GrammarPage />);
+  await user.click(screen.getByRole('button', { name: /Verbos irregulares/ }));
   expect(screen.getAllByRole('row')).toHaveLength(51);
   await user.click(screen.getByRole('button', { name: 'Ponerme a prueba (5 verbos)' }));
   const base = screen.getByText(/1 de 5:/).querySelector('strong')?.textContent;

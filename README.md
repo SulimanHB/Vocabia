@@ -61,7 +61,7 @@ En la demo, los cambios son temporales. Puedes experimentar sin alterar las tarj
 - Detectar tarjetas coincidentes y preparar una fusión de ejemplos, notas y formas verbales con vista previa y opción de deshacer.
 - Repasar cada día solo lo que toca (**repetición espaciada**): «La sabía» aplaza la palabra 1, 3 y luego 7 días; «Me costó» la trae de vuelta mañana.
 - Practicar con ejercicios escritos, de escucha, de pronunciación (con audio de la respuesta antes de hablar) y de dictado de frases. Si una traducción tiene varias opciones («averiguar / entender»), vale cualquiera de ellas. Al terminar, el resumen cuenta las palabras que sabías y las que te costaron, y ofrece repasar las difíciles. El progreso de estudio pertenece a la sesión local; no se incluye en las colecciones exportadas.
-- Consultar una guía de gramática inglesa (tiempos verbales, pronombres, preposiciones…) con ejemplos en audio y un test de los 50 verbos irregulares más usados.
+- Leer el libro de **Gramática** inglesa (/gramatica): un capítulo por tema (tiempos verbales, pronombres, preposiciones…) con tablas inglés → español, ejemplos en audio y un test de los 50 verbos irregulares más usados.
 - Usar la aplicación en tema claro u oscuro, con teclado y con lector de pantalla.
 
 La interfaz está disponible en español, inglés, francés, alemán, italiano, portugués y japonés.
